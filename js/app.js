@@ -2,12 +2,40 @@
 (function () {
   const H = window.H;
 
+  // ---------- Painel lateral (mobile) ----------
+  const rail = H.$('#sideRail');
+  const railBackdrop = H.$('#railBackdrop');
+  const btnRailToggle = H.$('#btnRailToggle');
+  const btnRailClose = H.$('#btnRailClose');
+
+  function setRailOpen(open) {
+    if (!rail) return;
+    rail.classList.toggle('open', !!open);
+    if (railBackdrop) railBackdrop.hidden = !open;
+  }
+  if (btnRailToggle) btnRailToggle.onclick = () => setRailOpen(!rail.classList.contains('open'));
+  if (btnRailClose) btnRailClose.onclick = () => setRailOpen(false);
+  if (railBackdrop) railBackdrop.onclick = () => setRailOpen(false);
+
   // ---------- Abas ----------
   function tab(name) {
     H.$$('#tabs button').forEach((b) => b.classList.toggle('active', b.dataset.tab === name));
     H.$$('.pane').forEach((p) => p.classList.toggle('active', p.id === 'pane-' + name));
+    setRailOpen(false);
   }
+  H.tab = tab;
   H.$('#tabs').onclick = (e) => { const b = e.target.closest('button'); if (b) tab(b.dataset.tab); };
+
+  // ---------- Pesquisa rápida da Bíblia ----------
+  function openBibleQuick(initial = '') {
+    tab('biblia');
+    if (H.bible && typeof H.bible.openQuick === 'function') {
+      H.bible.openQuick(initial);
+    } else {
+      const btn = H.$('#bQuickOpen');
+      if (btn) btn.click();
+    }
+  }
 
   // ---------- Teclado ----------
   H.remoteKey = (k) => {
@@ -24,18 +52,39 @@
     else if (k === '-' || k === '_') H.auto.slower();
   }
   document.addEventListener('keydown', (e) => {
+    if (e.defaultPrevented) return;
     const tg = e.target;
     const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName) && !['checkbox', 'range', 'button'].includes(tg.type);
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openSearch(); return; }
+    if (e.key === 'F2') {
+      e.preventDefault();
+      if (!H.modal.isOpen()) openBibleQuick('');
+      return;
+    }
     if (e.key === 'Escape') {
+      if (H.bible && typeof H.bible.isQuickOpen === 'function' && H.bible.isQuickOpen()) {
+        H.bible.closeQuick();
+        return;
+      }
       if (H.modal.isOpen()) { H.modal.close(); return; }
+      if (rail && rail.classList.contains('open')) { setRailOpen(false); return; }
       H.clear(); // ESC: sai do hino/versículo e volta ao papel de parede
       H.toast('Voltou ao papel de parede');
       return;
     }
     if (typing || H.modal.isOpen()) return;
+    if (H.bible && typeof H.bible.isQuickOpen === 'function' && H.bible.isQuickOpen()) return;
     if (e.key === '?') { help(); return; }
-    if (['ArrowRight', 'ArrowLeft', 'PageDown', 'PageUp', 'b', 'B', 'w', 'W', 'a', 'A', '+', '=', '-', '_'].includes(e.key) && !e.ctrlKey && !e.metaKey && !e.altKey) { e.preventDefault(); keyAction(e.key); }
+    if (['ArrowRight', 'ArrowLeft', 'PageDown', 'PageUp', 'b', 'B', 'w', 'W', 'a', 'A', '+', '=', '-', '_'].includes(e.key) && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      e.preventDefault();
+      keyAction(e.key);
+      return;
+    }
+    const inBible = H.$('#pane-biblia') && H.$('#pane-biblia').classList.contains('active');
+    if (inBible && !e.ctrlKey && !e.metaKey && !e.altKey && e.key.length === 1 && /^[a-zA-Z0-9À-ÿ]$/.test(e.key)) {
+      e.preventDefault();
+      openBibleQuick(e.key);
+    }
   });
 
   // ---------- Barra lateral / cabeçalho ----------
@@ -53,6 +102,7 @@
     H.modal.open(`<h3>Atalhos de teclado</h3><div class="kbd">
       <kbd>ESC</kbd><span>Sai do hino/versículo e mostra o papel de parede (também na janela de projeção)</span>
       <kbd>← →</kbd><span>Slide / versículo anterior e próximo (também PageUp / PageDown)</span>
+      <kbd>F2</kbd><span>Pesquisa rápida de versículos na Bíblia (ou digite diretamente na aba Bíblia)</span>
       <kbd>A</kbd><span>Projeção automática: iniciar / pausar (por tempo ou acompanhando a voz)</span>
       <kbd>+ / −</kbd><span>Deixa o automático mais rápido / mais lento</span>
       <kbd>B</kbd><span>Tela preta</span><kbd>W</kbd><span>Tela branca</span>

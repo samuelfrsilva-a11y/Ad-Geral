@@ -80,7 +80,8 @@
     cover.className = 'cover' + (st.screen === 'black' ? ' on' : st.screen === 'white' ? ' on white' : '');
 
     const c = stage.querySelector('.content');
-    const key = JSON.stringify([st.slide, s.fade]);
+    // showRef também precisa participar da chave: mudar essa opção deve atualizar o slide atual.
+    const key = JSON.stringify([st.slide, s.fade, s.showRef]);
     if (stage._skey !== key) {
       stage._skey = key;
       const blocks = st.slide ? st.slide.blocks : [];

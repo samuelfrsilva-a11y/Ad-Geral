@@ -2,10 +2,28 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
-<title>AD kasper</title>
-<link rel="stylesheet" href="style.css?v=7">
+<title>AD Kasper</title>
+<link rel="stylesheet" href="style.css?v=10">
+<link rel="stylesheet" href="departamentos.css?v=1">
+<style>
+
+/* Identidade visual do AD Kasper — cabeçalho somente */
+body:not(.projector) .top .brand { gap:8px; flex-shrink:0; }
+.top .ad-emblem { width:48px; height:46px; display:grid; place-items:center; flex:none; }
+.top .ad-emblem svg { display:block; width:100%; height:100%; }
+.top .ad-wordmark { display:flex; flex-direction:column; align-items:center; justify-content:center; border-left:1px solid #d5aa50; padding-left:9px; line-height:1.05; white-space:nowrap; }
+.top .ad-church-name { font-family:Georgia,"Times New Roman",serif; font-size:18px; font-weight:700; color:#fffaf0; }
+.top .ad-product-name { display:flex; align-items:center; justify-content:center; gap:7px; font-family:Georgia,"Times New Roman",serif; font-size:13px; font-weight:700; color:#f4df9e; margin-top:4px; }
+.top .ad-product-name::before,.top .ad-product-name::after { content:""; width:15px; height:1px; background:#d5aa50; }
+/* Preserva o identificador usado pelo sistema para atualizar a versão. */
+body:not(.projector) .top #verBadge { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; border:0; }
+@media(max-width:1450px) { .top .ad-emblem { width:40px; height:40px; } .top .ad-church-name { font-size:16px; } .top .ad-product-name { font-size:12px; margin-top:3px; } }
+@media(max-width:1100px) and (min-width:641px) { .top .ad-church-name { display:none; } .top .ad-product-name { margin:0; font-size:15px; } .top .ad-product-name::before,.top .ad-product-name::after { display:none; } }
+@media(max-width:640px) { .top .ad-emblem { width:34px; height:36px; } .top .ad-church-name { font-size:14px; } .top .ad-product-name { font-size:11px; } .top .ad-wordmark { padding-left:6px; } body:not(.projector) .top .brand { gap:5px; } }
+@media(max-width:420px) { .top .ad-church-name { display:none; } .top .ad-product-name { font-size:13px; margin:0; } .top .ad-product-name::before,.top .ad-product-name::after { display:none; } .top .tools { gap:4px; } }
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -37,57 +55,87 @@
   <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
   <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
   <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+  <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
 </defs></svg>
 
 <header class="top">
   <div class="brand">
-    <span class="logo"><svg class="ico"><use href="#i-cross"/></svg></span>
-    <span class="brand-name">AD Kasper</span>
-    <small id="verBadge">v7</small>
+    <button id="btnRailToggle" class="ghost icon mobile-only" type="button" title="Abrir painel de controle e slides" aria-label="Abrir painel lateral"><svg class="ico"><use href="#i-menu"/></svg></button>
+    <span class="ad-emblem" aria-hidden="true">
+      <svg viewBox="0 0 80 72" xmlns="http://www.w3.org/2000/svg" focusable="false">
+        <defs>
+          <linearGradient id="ad-gold" x1="0" y1="0" x2="0.65" y2="1">
+            <stop stop-color="#fff1b5"/><stop offset=".46" stop-color="#f3c65e"/><stop offset="1" stop-color="#ba7822"/>
+          </linearGradient>
+        </defs>
+        <!-- Chama: identidade pentecostal -->
+        <path fill="url(#ad-gold)" d="M40 2c4 9 12 14 12 23 0 8-6 13-12 13-7 0-13-5-13-12 0-7 5-12 8-17-1 7 2 9 4 12 3-6 3-12 1-19Z"/>
+        <path fill="#fff2c5" d="M41 16c1 5 6 9 6 13 0 4-3 7-7 7s-6-3-6-7c0-4 4-7 4-10 0 4 2 5 3 6 2-3 1-6 0-9Z"/>
+        <!-- Pomba: asas abertas, sobre a Bíblia -->
+        <path fill="#fffaf0" d="M38 35C26 33 15 29 7 21c3 12 9 19 22 23-8 0-15-2-21-5 6 9 16 14 29 13l-7 7 10-4 10 4-7-7c13 1 23-4 29-13-6 3-13 5-21 5 13-4 19-11 22-23-9 8-20 12-31 14 0-4-1-6-4-6-3 0-4 3-3 5Z"/>
+        <path d="M15 32c6 6 13 10 20 12M65 32c-6 6-13 10-20 12" fill="none" stroke="#9db4d5" stroke-width="1.1" stroke-linecap="round"/>
+        <!-- Bíblia aberta -->
+        <path d="M40 66C30 59 17 58 8 60L3 69c13-3 24-3 37 0 13-3 24-3 37 0l-5-9c-9-2-22-1-32 6Z" fill="url(#ad-gold)"/>
+        <path d="M40 64C30 57 20 54 12 55L8 65c12-2 23-1 32 3 9-4 20-5 32-3l-4-10c-8-1-18 2-28 9Z" fill="#fffaf0" stroke="#d5aa50" stroke-width="1.5" stroke-linejoin="round"/>
+        <path d="M40 64v4M14 59c8 0 15 2 21 5m31-5c-8 0-15 2-21 5" fill="none" stroke="#bd8b3e" stroke-width="1.2" stroke-linecap="round"/>
+      </svg>
+    </span>
+    <span class="ad-wordmark" aria-label="Assembleia de Deus – AD Kasper">
+      <span class="ad-church-name">Assembleia de Deus</span>
+      <span class="ad-product-name">AD Kasper</span>
+    </span>
+    <small id="verBadge">v9</small>
   </div>
-  <nav class="tabs" id="tabs">
-    <button data-tab="biblia" class="active"><svg class="ico"><use href="#i-book"/></svg>Bíblia</button>
-    <button data-tab="harpa"><svg class="ico"><use href="#i-music"/></svg>Harpa Cristã</button>
-    <button data-tab="louvores"><svg class="ico"><use href="#i-list"/></svg>Louvores</button>
-    <button data-tab="internet"><svg class="ico"><use href="#i-globe"/></svg>Internet</button>
-    <button data-tab="parede"><svg class="ico"><use href="#i-image"/></svg>Papel de parede</button>
-    <button data-tab="config"><svg class="ico"><use href="#i-settings"/></svg>Configurações</button>
+  <nav class="tabs" id="tabs" aria-label="Abas principais">
+    <button type="button" data-tab="biblia" class="active"><svg class="ico"><use href="#i-book"/></svg><span>Bíblia</span></button>
+    <button type="button" data-tab="harpa"><svg class="ico"><use href="#i-music"/></svg><span>Harpa Cristã</span></button>
+    <button type="button" data-tab="louvores"><svg class="ico"><use href="#i-list"/></svg><span>Louvores</span></button>
+    <button type="button" data-tab="internet"><svg class="ico"><use href="#i-globe"/></svg><span>Internet</span></button>
+    <button type="button" data-tab="departamentos"><svg class="ico"><use href="#i-list"/></svg><span>Departamentos</span></button>
+    <button type="button" data-tab="parede"><svg class="ico"><use href="#i-image"/></svg><span>Papel de parede</span></button>
+    <button type="button" data-tab="config"><svg class="ico"><use href="#i-settings"/></svg><span>Configurações</span></button>
   </nav>
   <div class="tools">
     <span id="projStatus" class="pill" title="Projeção fechada"><i></i><span>Projeção fechada</span></span>
-    <button id="btnProj" class="primary"><svg class="ico"><use href="#i-monitor"/></svg>Abrir projeção</button>
-    <button id="btnSearch" title="Busca rápida (Ctrl+K)"><svg class="ico"><use href="#i-search"/></svg>Busca <kbd>Ctrl K</kbd></button>
-    <button id="btnHelp" class="ghost icon" title="Atalhos de teclado (?)"><svg class="ico"><use href="#i-help"/></svg></button>
+    <button type="button" id="btnProj" class="primary"><svg class="ico"><use href="#i-monitor"/></svg><span class="btn-label">Abrir projeção</span></button>
+    <button type="button" id="btnSearch" title="Busca rápida (Ctrl+K)"><svg class="ico"><use href="#i-search"/></svg><span class="btn-label">Busca</span> <kbd>Ctrl K</kbd></button>
+    <button type="button" id="btnHelp" class="ghost icon" title="Atalhos de teclado (?)"><svg class="ico"><use href="#i-help"/></svg></button>
   </div>
 </header>
 
-<main>
-  <aside class="rail">
+<main class="app-main">
+  <div id="railBackdrop" class="rail-backdrop" hidden></div>
+  <aside class="rail" id="sideRail">
+    <div class="rail-mobile-bar mobile-only">
+      <strong>Painel de Projeção</strong>
+      <button type="button" id="btnRailClose" class="ghost icon" aria-label="Fechar painel"><svg class="ico"><use href="#i-x"/></svg></button>
+    </div>
     <div class="rail-head" id="railHead"></div>
     <div class="rail-list" id="railList"></div>
     <div class="rail-foot">
       <div class="stage preview" id="preview"></div>
       <div id="nowLabel" class="now">Papel de parede</div>
       <div class="ctrl2">
-        <button id="cPrev"><svg class="ico"><use href="#i-prev"/></svg>Anterior</button>
-        <button id="cNext" class="primary">Próximo<svg class="ico"><use href="#i-next"/></svg></button>
+        <button type="button" id="cPrev"><svg class="ico"><use href="#i-prev"/></svg>Anterior</button>
+        <button type="button" id="cNext" class="primary">Próximo<svg class="ico"><use href="#i-next"/></svg></button>
       </div>
       <div class="ctrl3">
-        <button id="cBlack">Preto <kbd>B</kbd></button>
-        <button id="cWhite">Branco <kbd>W</kbd></button>
-        <button id="cClear" title="Volta ao papel de parede (logo)">Parede <kbd>ESC</kbd></button>
+        <button type="button" id="cBlack">Preto <kbd>B</kbd></button>
+        <button type="button" id="cWhite">Branco <kbd>W</kbd></button>
+        <button type="button" id="cClear" title="Volta ao papel de parede (logo)">Parede <kbd>ESC</kbd></button>
       </div>
       <div class="autocard" id="autoCard">
         <div class="auto-row">
-          <button id="autoBtn" class="primary" title="Projeção automática (tecla A)"><svg class="ico"><use href="#i-play"/></svg>Automático</button>
+          <button type="button" id="autoBtn" class="primary" title="Projeção automática (tecla A)"><svg class="ico"><use href="#i-play"/></svg>Automático</button>
           <div class="seg" id="autoMode">
-            <button data-m="time" class="on" title="Por tempo estimado (leitura e canto)"><svg class="ico"><use href="#i-clock"/></svg></button>
-            <button data-m="voice" title="Acompanhar a voz pelo microfone (experimental)"><svg class="ico"><use href="#i-mic"/></svg></button>
+            <button type="button" data-m="time" class="on" title="Por tempo estimado (leitura e canto)"><svg class="ico"><use href="#i-clock"/></svg></button>
+            <button type="button" data-m="voice" title="Acompanhar a voz pelo microfone (experimental)"><svg class="ico"><use href="#i-mic"/></svg></button>
           </div>
           <div class="stepper" title="Ritmo (teclas + e −)">
-            <button id="autoSlow" aria-label="Mais lento"><svg class="ico"><use href="#i-minus"/></svg></button>
+            <button type="button" id="autoSlow" aria-label="Mais lento"><svg class="ico"><use href="#i-minus"/></svg></button>
             <span id="autoSpeed">1,0×</span>
-            <button id="autoFast" aria-label="Mais rápido"><svg class="ico"><use href="#i-plus"/></svg></button>
+            <button type="button" id="autoFast" aria-label="Mais rápido"><svg class="ico"><use href="#i-plus"/></svg></button>
           </div>
         </div>
         <div class="auto-bar"><i id="autoBar"></i></div>
@@ -96,29 +144,44 @@
       <div class="idlecard">
         <svg class="ico"><use href="#i-image"/></svg>
         <span id="idleName" class="idle-name">Nenhum definido</span>
-        <button id="idlePick" title="Escolher logo / papel de parede (ESC)"><svg class="ico"><use href="#i-upload"/></svg>Logo</button>
-        <button id="idleGo" title="Mostrar o papel de parede agora"><svg class="ico"><use href="#i-eye"/></svg></button>
+        <button type="button" id="idlePick" title="Escolher logo / papel de parede (ESC)"><svg class="ico"><use href="#i-upload"/></svg>Logo</button>
+        <button type="button" id="idleGo" title="Mostrar o papel de parede agora"><svg class="ico"><use href="#i-eye"/></svg></button>
       </div>
     </div>
   </aside>
 
   <section class="panes">
     <div class="pane active" id="pane-biblia">
-      <div class="toolbar">
+      <div class="toolbar bible-toolbar">
+        <button type="button" id="bQuickOpen" class="primary" title="Pesquisa rápida de versículos (digite na tela ou F2)">
+          <svg class="ico"><use href="#i-zap"/></svg>Pesquisa rápida <kbd>F2</kbd>
+        </button>
         <label class="field grow"><svg class="ico"><use href="#i-next"/></svg><input id="bRef" placeholder="Ir para… (ex.: jo 3:16 · sl 23 · 1co 13:4-7) e Enter" autocomplete="off"></label>
         <label class="field grow"><svg class="ico"><use href="#i-search"/></svg><input id="bSearch" placeholder="Buscar palavra ou frase" autocomplete="off"></label>
         <div class="seg" id="bVers" title="Versão"></div>
-        <button id="bCmp" class="chip" title="Mostrar 2 versões lado a lado"><svg class="ico"><use href="#i-columns"/></svg>Comparar</button>
+        <button type="button" id="bCmp" class="chip" title="Mostrar 2 versões lado a lado"><svg class="ico"><use href="#i-columns"/></svg>Comparar</button>
         <div class="seg" id="bVers2" hidden></div>
       </div>
-      <div class="bible-body" id="bBody">
-        <div id="bBooks" class="books"></div>
+
+      <div class="bible-body bible-bordered" id="bBody">
+        <div class="bible-section-box bible-books-box">
+          <div class="bible-section-head">
+            <h4>Livros</h4>
+          </div>
+          <div id="bBooks" class="books"></div>
+        </div>
         <div class="bottom">
-          <div class="col"><h4>Capítulo</h4><div id="bChaps" class="numgrid chaps"></div></div>
-          <div class="col"><h4>Versículo <small>(Shift + clique seleciona vários)</small></h4><div id="bVerses" class="numgrid verses"></div></div>
+          <div class="col bible-section-box">
+            <h4>Capítulo</h4>
+            <div id="bChaps" class="numgrid chaps"></div>
+          </div>
+          <div class="col bible-section-box">
+            <h4>Versículo <small>(Shift + clique seleciona vários)</small></h4>
+            <div id="bVerses" class="numgrid verses"></div>
+          </div>
         </div>
       </div>
-      <div id="bResults" class="results" hidden></div>
+      <div id="bResults" class="results bible-section-box" hidden></div>
     </div>
 
     <div class="pane" id="pane-harpa"></div>
@@ -127,12 +190,13 @@
     <div class="pane" id="pane-internet">
       <div class="toolbar">
         <label class="field grow"><svg class="ico"><use href="#i-search"/></svg><input id="iQuery" placeholder="Artista e/ou música (ex.: Aline Barros Ressuscitou)" autocomplete="off"></label>
-        <button id="iGo" class="primary">Buscar</button>
+        <button type="button" id="iGo" class="primary">Buscar</button>
       </div>
-      <p class="lead">Busca gratuita pela API Lyrics.ovh. As letras podem ter direitos autorais; o uso é de sua responsabilidade.</p>
+      <p class="lead" id="iLead">Busca gratuita de letras online (LRCLIB com fallback automático). As letras podem ter direitos autorais; o uso é de sua responsabilidade.</p>
       <div id="iList" class="tiles wide"><div class="empty"><p>Faça uma busca para ver resultados.</p></div></div>
     </div>
 
+    <div class="pane" id="pane-departamentos"></div>
     <div class="pane" id="pane-parede"></div>
     <div class="pane" id="pane-config"></div>
   </section>
@@ -141,17 +205,18 @@
 <div id="modal"></div>
 <div id="toast"></div>
 
-<script src="dados/harpa.js?v=7"></script>
-<script src="js/storage.js?v=7"></script>
-<script src="js/render.js?v=7"></script>
-<script src="js/projection.js?v=7"></script>
-<script src="js/library.js?v=7"></script>
-<script src="js/auto.js?v=7"></script>
-<script src="js/bible.js?v=7"></script>
-<script src="js/harpa.js?v=7"></script>
-<script src="js/songs.js?v=7"></script>
-<script src="js/internet.js?v=7"></script>
-<script src="js/wallpaper.js?v=7"></script>
-<script src="js/app.js?v=7"></script>
+<script src="dados/harpa.js?v=9"></script>
+<script src="js/storage.js?v=9"></script>
+<script src="js/render.js?v=10"></script>
+<script src="js/projection.js?v=9"></script>
+<script src="js/library.js?v=9"></script>
+<script src="js/auto.js?v=9"></script>
+<script src="js/bible.js?v=11"></script>
+<script src="js/harpa.js?v=9"></script>
+<script src="js/songs.js?v=10"></script>
+<script src="js/internet.js?v=10"></script>
+<script src="js/wallpaper.js?v=9"></script>
+<script src="js/departamentos.js?v=1"></script>
+<script src="js/app.js?v=9"></script>
 </body>
 </html>

@@ -1,0 +1,18 @@
+AD KASPER — DEPARTAMENTOS
+
+1. Faça uma cópia da pasta atual do projeto.
+2. Extraia este ZIP. Copie index.html e departamentos.css para a pasta raiz do AD Kasper (onde já existe index.html). Substitua index.html quando solicitado.
+3. Copie js/bible.js e js/departamentos.js para a pasta js EXISTENTE do projeto. Substitua apenas bible.js; não substitua a pasta js inteira.
+4. Mantenha style.css (tema Aurora), internet.js, app.js, os dados da Harpa e todos os demais arquivos atuais.
+5. Abra o mesmo index.html no mesmo navegador/perfil, use Ctrl+F5 e abra a aba Departamentos.
+
+USO
+- Escolha o departamento. Em + Versículo, digite a referência completa (ex.: João 3:16-18), selecione a versão e adicione. Não projeta ao salvar.
+- + Hino da Harpa, + Louvor da internet e + Louvor salvo: levam à aba de origem. Selecione o hino/louvor e, após a letra estar disponível, clique Adicionar ao departamento no painel lateral. A página retorna ao repertório.
+- Também pode adicionar a partir do painel lateral das abas originais, selecionando o departamento na janela.
+- Na lista, clique no título para carregar os slides, ou Projetar para projetar o primeiro. Setas ↑/↓ reorganizam a lista, lixeira remove apenas do departamento.
+- O texto dos slides fica armazenado localmente. As listas são separadas por departamento e independentes do acervo original. Não é sincronizado entre navegadores ou computadores. Limpar os dados do site pode apagar as listas. Mantenha o mesmo caminho do projeto e perfil do navegador.
+
+TESTES E LIMITES
+- A base usada é index.html v10 da biblioteca, bible.js da última pesquisa rápida e a interface Aurora. Não foi possível recuperar todos os módulos originais (app.js, library.js e harpa.js, entre outros), então os testes de navegador utilizaram simulações de projeção, conteúdo bíblico e armazenamento. A sintaxe de ambos os JavaScripts foi verificada. O teste final deve ser feito na sua instalação, antes do culto.
+- Não foi alterado app.js, internet.js, style.css nem o projetor. Se o seu index.html recebeu outras mudanças locais, compare os arquivos antes de substituir: a integração exige uma aba data-tab="departamentos", o painel id="pane-departamentos", o CSS departamentos.css e o script js/departamentos.js antes do app.js.
